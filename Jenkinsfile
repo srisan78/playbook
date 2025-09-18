@@ -2,14 +2,20 @@ pipeline {
     agent any
 
     stages {
-        stage('git clone') {
+        stage('Checkout Code') {
             steps {
                 git branch: 'main', url: 'https://github.com/srisan78/playbook.git'
             }
         }
-        stage('Run ansible playbook') {
+
+        stage('Run Ansible Playbook') {
             steps {
-                ansiblePlaybook credentialsId: 'ansible-ssh', installation: 'ansible', inventory: 'inventory.ini', playbook: 'install_apache.yml', vaultTmpPath: ''
+                ansiblePlaybook(
+                    playbook: 'install_apache.yml',
+                    inventory: 'inventory.ini',
+                    credentialsId: 'ansible-ssh',
+                    installation: 'ansible'
+                )
             }
         }
     }
