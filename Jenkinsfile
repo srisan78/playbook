@@ -4,8 +4,8 @@ pipeline {
     stages {
         stage('git clone') {
             steps {
-                git 'https://github.com/srisan78/playbook.git'
-        }
+                git branch: 'main', url: 'https://github.com/srisan78/playbook.git'
+            }
         }
         stage('Run ansible playbook') {
             steps {
