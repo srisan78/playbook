@@ -10,12 +10,14 @@ pipeline {
 
         stage('Run Ansible Playbook') {
             steps {
-                ansiblePlaybook(
-                    playbook: 'install_apache.yml',
-                    inventory: 'inventory.ini',
-                    credentialsId: 'ansible-ssh',
-                    installation: 'ansible'
-                )
+                withEnv(["ANSIBLE_HOST_KEY_CHECKING=False"]) {
+                    ansiblePlaybook(
+                        playbook: 'install_apache.yml',
+                        inventory: 'inventory.ini',
+                        credentialsId: 'ansible-ssh',
+                        installation: 'ansible'
+                    )
+                }
             }
         }
     }
